@@ -1,0 +1,86 @@
+<form [formGroup]="curriculoForm" (ngSubmit)="onSubmit()" enctype="multipart/form-data" class="p-4">
+  <h2>Cadastro de Curriculo</h2>
+
+  <input type="hidden" formControlName="usuarioId">
+
+  <div class="form-group">
+    <label for="resumo">Resumo</label>
+    <textarea id="resumo" formControlName="resumo" class="form-control"></textarea>
+  </div>
+
+  <div class="form-group">
+    <label for="linkedin">Linkedin</label>
+    <input id="linkedin" type="url" formControlName="linkedin" class="form-control" />
+  </div>
+
+  <div class="form-group">
+    <label for="github">Github</label>
+    <input id="github" type="url" formControlName="github" class="form-control" />
+  </div>
+
+  <div class="form-group">
+    <label for="portfolio">Portfolio</label>
+    <input id="portfolio" type="url" formControlName="portfolio" class="form-control" />
+  </div>
+
+  <div class="form-group">
+    <label for="arquivoCurriculo">Arquivo Curriculo (PDF)</label>
+    <input id="arquivoCurriculo" type="file" (change)="onFileChange($event)" class="form-control">
+  </div>
+
+  <div formArrayName="tecnologias" class="form-group">
+    <label>Tecnologias</label>
+    <div *ngFor="let tecnologia of tecnologias.controls; let i = index">
+      <input [formControlName]="i" class="form-control mb-1" placeholder="Tecnologia" />
+    </div>
+    <button type="button" (click)="addTecnologia()" class="btn btn-outline-primary btn-sm mt-2">Adicionar Tecnologia</button>
+  </div>
+
+  <div formArrayName="formacoes" class="form-group">
+    <label>Formações</label>
+    <div *ngFor="let formacao of formacoes.controls; let i = index" [formGroupName]="i" class="border p-2 mb-2">
+    <input formControlName="instituicao" placeholder="Instituição" class="form-control mb-1" />
+    <input formControlName="curso" placeholder="Curso" class="form-control mb-1" />
+    <select formControlName="grau" class="form-control">
+      <option value="" disabled selected>Selecione o grau</option>
+      <option value="GRADUACAO">Graduação</option>
+      <option value="POS_GRADUACAO">Pós-graduação</option>
+      <option value="MESTRADO">Mestrado</option>
+      <option value="DOUTORADO">Doutorado</option>
+    </select>
+    <input type="number" formControlName="inicioAno" placeholder="Inicio do Curso" class="form-control mb-1" />
+    <input type="number" formControlName="conclusaoAno" placeholder="Conclusao do Curso" class="form-control mb-1" />
+    </div>
+    <button type="button" (click)="addFormacao()" class="btn btn-outline-primary btn-sm mt-2">Adicionar Formação</button>
+  </div>
+
+  <div formArrayName="experiencias" class="form-group">
+    <label>Experiências</label>
+    <div *ngFor="let experiencia of experiencias.controls; let i = index" [formGroupName]="i" class="border p-2 mb-2">
+      <input formControlName="empresa" placeholder="Empresa" class="form-control mb-1" />
+      <input formControlName="cargo" placeholder="Cargo" class="form-control mb-1" />
+      <textarea formControlName="descricao" placeholder="Descrição" class="form-control mb-1"></textarea>
+      <input type="date" formControlName="inicio" class="form-control mb-1" />
+      <input type="date" formControlName="fim" class="form-control mb-1" />
+      <label><input type="checkbox" formControlName="atual" />Atualmente</label>
+    </div>
+    <button type="button" (click)="addExperiencia()" class="btn-outline-primary btn-sm mt-2">Adicionar Experiência</button>
+  </div>
+
+  <div formArrayName="idiomas" class="form-control">
+    <label>Idiomas</label>
+    <div *ngFor=" let idioma of idiomas.controls; let i = index" [formGroupName]="i" class="border p-2 mb-2">
+    <input formControlName="idioma" placeholder="Idioma" class="form-control mb-1"/>
+    <select formControlName="nivel" class="form-control">
+       <option value="" disabled selected>Selecione o nivel</option>
+      <option value="BÁSICO">Básico</option>
+      <option value="INTERMEDIÁRIO">Intermediário</option>
+      <option value="AVANÇADO">Anvaçado</option>
+      <option value="FLUENTE">Fluente</option>
+    </select>
+    </div>
+    <button type="button" (click)="addIdioma()" class="btn-outline-primary btn-sm mt-2">Adicionar Idioma</button>
+  </div>
+
+  <button type="submit" class="btn btn-success mt-3">Salvar Curriculo</button>
+</form>
